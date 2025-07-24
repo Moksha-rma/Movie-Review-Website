@@ -5,6 +5,7 @@ import ReviewRating from './ReviewRating';
 import MovieSelection from './MovieSelection';
 //import all necessary libraries here, e.g., Material-UI Typography, as follows
 import Typography from '@mui/material/Typography';
+import MyAppbar from '../App/MyAppbar';
 
 const Review = () => {
 
@@ -14,9 +15,9 @@ const Review = () => {
 
   return (
     <>
-    
+    <MyAppbar />
     {/* JSX block */}
-
+    <h1> Review Page</h1>
 
     </>
   );

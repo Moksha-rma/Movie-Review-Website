@@ -1,17 +1,26 @@
 import * as React from 'react';
-
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Landing from '../Landing';
+import Review from '../Review';
+import Search from '../Search';
+import MyPage from '../MyPage';
 
 const App = () => {
-
-
   return (
-    <div>
-        <h1>MSE 245 - D3 template </h1>
-      {/* Render <Review /> child component */}
+    <Router>
+        <div>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/Review" element={<Review />} />
+            <Route path="/Search" element={<Search />} />
+            <Route path="/MyPage" element={<MyPage />} />
+          </Routes>
+        </div>
+    </Router>
 
-
-    </div>
   );
+
+
 }
 
 export default App;

@@ -84,7 +84,7 @@ app.post('/api/reviews', (req, res) => {
       reviewContent,
       reviewScore,
       userID,
-      id
+      movieID
     )
     VALUES (?, ?, ?, ?, ?)
   `;
@@ -110,6 +110,75 @@ app.post('/api/reviews', (req, res) => {
       reviewID: result.insertId
     });
   });
+});
+
+// POST /api/search - searching 
+app.post('/api/search', (req, res) => {
+  const { title, actor, director } = req.body;
+  const connection = mysql.createConnection(config);
+
+  let sql = `
+    SELECT 
+      m.id,
+      m.name AS movieTitle,
+      GROUP_CONCAT(DISTINCT CONCAT(d.first_name, ' ', d.last_name)) AS directors,
+      AVG(r.reviewScore) AS avgRating,
+      GROUP_CONCAT(DISTINCT r.reviewContent SEPARATOR '\n') AS reviews
+    FROM movies m
+    LEFT JOIN movies_directors md ON m.id = md.movie_id
+    LEFT JOIN directors d ON md.director_id = d.id
+    LEFT JOIN roles ro ON m.id = ro.movie_id
+    LEFT JOIN actors a ON ro.actor_id = a.id
+    LEFT JOIN Review r ON m.id = r.movieID
+    WHERE 1 = 1
+  `;
+
+  const params = [];
+
+  // Filter by title
+  if (title) {
+    sql += ` AND m.name = ?`;
+    params.push(title.trim());
+  }
+
+  // Filter by actor
+  if (actor) {
+    const [firstName, ...rest] = actor.trim().split(' ');
+    const lastName = rest.join(' ');
+    sql += ` AND a.first_name = ? AND a.last_name = ?`;
+    params.push(firstName, lastName);
+  }
+
+  // Filter by director
+  if (director) {
+    const [firstName, ...rest] = director.trim().split(' ');
+    const lastName = rest.join(' ');
+    sql += ` AND d.first_name = ? AND d.last_name = ?`;
+    params.push(firstName, lastName);
+  }
+
+  sql += `
+    GROUP BY m.id, m.name
+    ORDER BY m.name
+  `;
+
+  connection.query(sql, params, (error, results) => {
+    if (error) {
+      console.error('Database error:', error.message);
+      return res.status(500).json({ error: 'Failed to search movies' });
+    }
+
+    const movies = results.map(row => ({
+      title: row.movieTitle,
+      directors: row.directors || 'N/A',
+      averageRating: row.avgRating !== null ? parseFloat(row.avgRating).toFixed(1) : 'N/A',
+      reviews: row.reviews || 'No reviews'
+    }));
+
+    res.json(movies);
+  });
+
+  connection.end();
 });
 
 app.listen(port, () => console.log(`Listening on port ${port}`)); //for the dev version

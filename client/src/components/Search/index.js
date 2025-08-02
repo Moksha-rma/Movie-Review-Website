@@ -11,6 +11,7 @@ const Search = () => {
   const [searchActor, setSearchActor] = React.useState('');
   const [searchDirector, setSearchDirector] = React.useState('');
   const [results, setResults] = React.useState([]);
+  const [hasSearched, setHasSearched] = React.useState(false);
 
 
   const handleSearch = async () => {
@@ -28,8 +29,10 @@ const Search = () => {
     if (!res.ok) throw new Error(res.statusText);
     const movies = await res.json();
     setResults(movies);
+    setHasSearched(true);
   } catch (err) {
     console.error('Search failed:', err);
+    setHasSearched(true);
   }
 };
 
@@ -76,17 +79,33 @@ const Search = () => {
 
     </Grid>
 
-      <Box mt={4}>
-        {results.map((movie, index) => (
-          <Box key={index} mb={3}>
-            <Typography variant="h6">{movie.title}</Typography>
-            <Typography>Directors: {movie.directors}</Typography>
+    
+    <Box mt={4}>
+      <Typography variant="h5" gutterBottom>
+        Search Results:
+      </Typography>
+
+      {hasSearched && results.length === 0 ? (
+        <Typography>No results found.</Typography>
+      ) : (
+        results.map((movie, index) => (
+          <Box
+            key={index}
+            mb={3}
+            p={2}
+            border={1}
+            borderRadius={4}
+            
+          >
+            <Typography variant="h6">Movie Title: {movie.title}</Typography>
+            <Typography>Movie Director(s): {movie.directors}</Typography>
             <Typography>Average Rating: {movie.averageRating}</Typography>
             <Typography>Reviews:</Typography>
             <pre style={{ whiteSpace: 'pre-wrap' }}>{movie.reviews}</pre>
           </Box>
-        ))}
-      </Box>
+        ))
+      )}
+    </Box>
 
     
     </div>

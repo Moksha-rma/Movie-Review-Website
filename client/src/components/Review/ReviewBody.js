@@ -30,6 +30,7 @@ const ReviewBody = ({enteredReview, setEnteredReview, reviewError, setReviewErro
             onChange={handleChange}
             multiline
             fullWidth
+            InputLabelProps={{sx: { color: 'black' }}}
           />
           {reviewError && (
             <Typography variant="body2" color="red">

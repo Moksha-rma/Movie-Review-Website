@@ -27,6 +27,7 @@ const ReviewTitle = ({enteredTitle, setEnteredTitle, titleError, setTitleError})
       variant="outlined"
       onChange={handleChange}
       fullWidth
+      InputLabelProps={{sx: { color: 'black' }}}
 
     />
     {titleError && (

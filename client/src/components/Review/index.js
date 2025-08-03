@@ -7,6 +7,8 @@ import MovieSelection from './MovieSelection';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
+import mainbg from '../../assets/mainbg2.png';
 import MyAppbar from '../App/MyAppbar';
 
 const Review = () => {
@@ -130,31 +132,69 @@ const Review = () => {
   //constants and functions declarations
 
   return (
-    <>
-    <MyAppbar />
+    <div>
+        <Box
+            sx={{
+                  minHeight: '100vh',
+                  width: '100%',
+                  backgroundImage: `url(${mainbg})`,
+                  backgroundSize: 'cover',
+                  backgroundRepeat: 'no-repeat',
+                  backgroundAttachment: 'fixed',
+                  backgroundPosition: 'center 60%',
+                }}
+          >
+            <MyAppbar />
+          <Box
+            sx={{
+              width: '100%',
+              display: 'flex',
+              justifyContent: 'center',
+            }}
+          >
+            <Box
+              sx={{
+                display: 'inline-block',
+                mx: 'auto',
+                p: 3,
+                mt: 8,
+                borderRadius: 2,
+                backgroundColor: 'rgba(0, 0, 0, 0)',
+              }}
+            >
+              <Typography
+                variant="h2"
+                align="center"
+                sx={{
+                  fontFamily: 'Verdana, sans-serif',
+                  color: '#4c4c2c',
+                  fontWeight: 'bold',
+                  textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
+                }}
+              >
+                ˖᯽ ݁˖Review a Movie˖᯽ ݁˖
+              </Typography>
+            </Box>
+          </Box>
     {/* JSX block */}
-    <Grid container spacing={1} direction= "column" alignItems = "center">
+    <Grid container spacing={1} direction= "column" alignItems = "center" >
 
-      <Grid container spacing={2} direction="column" sx={{maxWidth:'50%',margin: '2rem auto 0', p: 4, boxShadow: 3}}>
-        
-        <Grid item>
-          <Typography variant="h3">
-          Review a movie
-          </Typography>
-          
-        </Grid>
+      <Grid container spacing={2} direction="column" sx={{maxWidth:'50%',margin: '2rem auto 0', p: 4, boxShadow: 3, backgroundColor: 'rgba(255, 255, 255, 0.4)'}}>
 
         
         <Grid item>
+          <Box sx={{ backgroundColor: 'rgba(255, 255, 255, 0.7)', borderRadius: '8px',color: 'black'}}>
           <ReviewTitle
           enteredTitle={enteredTitle}
           setEnteredTitle={setEnteredTitle}
           titleError={titleError}
           setTitleError={setTitleError}
           />
+          </Box>
         </Grid>
         
         <Grid item>
+          <Box sx={{ backgroundColor: 'rgba(255, 255, 255, 0.7)', borderRadius: '8px', color: 'black'}}>
           <MovieSelection 
           movies={movies} 
           selectedMovie={selectedMovie} 
@@ -162,15 +202,18 @@ const Review = () => {
           movieError={movieError}
           setMovieError={setMovieError}
           />
+          </Box>
         </Grid>
 
         <Grid item>
+          <Box sx={{ backgroundColor: 'rgba(255, 255, 255, 0.7)', borderRadius: '8px', color: 'black'}}>
           <ReviewBody
           enteredReview={enteredReview}
           setEnteredReview={setEnteredReview}
           reviewError={reviewError}
           setReviewError={setReviewError}
           />
+          </Box>
         </Grid>
 
         <Grid item>
@@ -183,15 +226,22 @@ const Review = () => {
         </Grid>
 
         <Grid item>
-          <Button id="submit-button" variant="contained" onClick={handleSubmit}>Submit</Button>
+          <Button id="submit-button" variant="contained" onClick={handleSubmit} sx={{
+              backgroundColor: '#b45370',    
+              color: '#fff',                  
+              '&:hover': {
+              backgroundColor: '#ac4665ff',  
+             }}}>Submit</Button>
         </Grid>
 
       </Grid>
 
-      {submittedReview && (
-        <Grid item sx={{maxWidth:'50%', p: 2, boxShadow: 3, mt:2}}>
+      
+    </Grid>
+    {submittedReview && (
+        <Grid container sx={{width:'fit-content', p: 2, boxShadow: 3, mt:2, ml: '25%',  backgroundColor: 'rgba(214, 133, 174, 0.5)'}}>
           <Typography id="confirmation-message" sx={{ mt: 4 }}>
-            Your review has been received<br />
+            Your review has been received:<br />
             Review Title: {submittedReview.title}<br />
             Movie: {submittedReview.movie.name}<br />
             Review Body: {submittedReview.review}<br />
@@ -199,15 +249,10 @@ const Review = () => {
           </Typography>
         </Grid>
       )}
-
-      
-      
-
-
-    </Grid>
+    </Box>
      
 
-    </>
+    </div>
   );
 }
 

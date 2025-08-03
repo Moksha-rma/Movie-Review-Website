@@ -5,6 +5,7 @@ import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import mainbg from '../../assets/mainbg2.png';
 
 const Search = () => {
   const [searchTitle, setSearchTitle] = React.useState('');
@@ -38,12 +39,57 @@ const Search = () => {
 
   return (
     <div>
-      <MyAppbar />
+      
       {/* TODO: search page: do we need to put red if a field is empty at search, no right? */}
-    <h1>Search Page</h1>
+          <Box
+            sx={{
+                  minHeight: '100vh',
+                  width: '100%',
+                  backgroundImage: `url(${mainbg})`,
+                  backgroundSize: 'cover',
+                  backgroundRepeat: 'no-repeat',
+                  backgroundAttachment: 'fixed',
+                  backgroundPosition: 'center top',
+                }}
+          >
+            <MyAppbar />
+          <Box
+            sx={{
+              width: '100%',
+              display: 'flex',
+              justifyContent: 'center',
+              mt: 1, 
+            }}
+          >
+            <Box
+              sx={{
+                display: 'inline-block',
+                mx: 'auto',
+                p: 3,
+                mt: 12,
+                borderRadius: 2,
+                backgroundColor: 'rgba(0, 0, 0, 0)',
+              }}
+            >
+              <Typography
+                variant="h2"
+                align="center"
+                sx={{
+                  fontFamily: 'Verdana, sans-serif',
+                  color: '#e47d9cff',
+                  fontWeight: 'bold',
+                  textShadow: '2px 2px 4px rgba(0, 0, 0, 0.7)',
+                }}
+              >
+                ˖᯽ ݁˖Search˖᯽ ݁˖
+              </Typography>
+            </Box>
+          </Box>
+        
 
     
-    <Grid container spacing={2} direction="row" sx={{maxWidth:'75%',margin: '2rem auto 0', p: 4, boxShadow: 3}}>
+    <Grid container spacing={2} direction="row" justifyContent="center" alignItems="center" textAlign="center"
+     sx={{maxWidth:'75%',margin: '2rem auto 0', p: 4, boxShadow: 3, backgroundColor: 'rgba(255, 255, 255, 0.4)',}}>
 
       <Grid item>
         <TextField
@@ -51,6 +97,10 @@ const Search = () => {
           label="Search by Title"
           value={searchTitle}
           onChange={(e) => setSearchTitle(e.target.value)}
+          sx={{
+                input: { backgroundColor: 'rgba(255, 255, 255, 0.7)', borderRadius: '8px', color: 'black' },
+                label: { color: 'black' },
+          }}
         />
       </Grid>
 
@@ -61,7 +111,11 @@ const Search = () => {
           label="Search by Actor"
           value={searchActor}
           onChange={(e) => setSearchActor(e.target.value)}
-        />
+          sx={{
+                input: { backgroundColor: 'rgba(255, 255, 255, 0.7)', borderRadius: '8px', color: 'black' },
+                label: { color: 'black' },
+          }}
+      />
       </Grid>
 
       <Grid item>
@@ -70,44 +124,91 @@ const Search = () => {
           label="Search by Director"
           value={searchDirector}
           onChange={(e) => setSearchDirector(e.target.value)}
+          sx={{
+                input: { backgroundColor: 'rgba(255, 255, 255, 0.7)', borderRadius: '8px', color: 'black' },
+                label: { color: 'black' },
+          }}
         />
       </Grid>
 
       <Grid item>
-        <Button id="search-button" variant="contained" onClick={handleSearch}>Submit</Button>
+        <Button id="search-button" variant="contained" onClick={handleSearch} 
+        sx={{
+              backgroundColor: '#b45370',    
+              color: '#fff',                  
+              '&:hover': {
+              backgroundColor: '#ac4665ff',  
+             },
+        }}>Search</Button>
       </Grid>
 
     </Grid>
 
-    
-    <Box mt={4}>
-      <Typography variant="h5" gutterBottom>
-        Search Results:
+    <Grid container spacing={2} direction="column"
+     sx={{maxWidth:'75%',margin: '2rem auto 0', p: 4, boxShadow: 3, backgroundColor: 'rgba(255, 255, 255, 0.4)',}}>
+      <Typography variant="h5" gutterBottom sx={{
+                  fontFamily: 'Verdana, sans-serif',
+                  color: '#42442c',
+                  fontWeight: 'bold',
+                  textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
+                }}>
+          Search Results:
       </Typography>
 
-      {hasSearched && results.length === 0 ? (
-        <Typography>No results found.</Typography>
-      ) : (
-        results.map((movie, index) => (
-          <Box
-            key={index}
-            mb={3}
-            p={2}
-            border={1}
-            borderRadius={4}
-            
-          >
-            <Typography variant="h6">Movie Title: {movie.title}</Typography>
-            <Typography>Movie Director(s): {movie.directors}</Typography>
-            <Typography>Average Rating: {movie.averageRating}</Typography>
-            <Typography>Reviews:</Typography>
-            <pre style={{ whiteSpace: 'pre-wrap' }}>{movie.reviews}</pre>
-          </Box>
-        ))
-      )}
-    </Box>
+      <Grid mt={4} >
+        
 
-    
+        {hasSearched && results.length === 0 ? (
+          <Typography sx={{
+                  fontFamily: 'Verdana, sans-serif',
+                  color: '#2c2d21',
+                  fontWeight: 'bold',
+                }}>No results found.</Typography>
+        ) : (
+          results.map((movie, index) => (
+            <Box
+              key={index}
+              mb={3}
+              p={2}
+              border={1}
+              borderRadius={4}
+              sx={{backgroundColor: 'rgba(255, 255, 255, 0.7)'}}
+              
+            >
+              <Typography variant="h6" sx={{
+                  fontFamily: 'Verdana, sans-serif',
+                  color: '#2c2d21',
+                  fontWeight: 'bold',
+                }}>Movie Title: {movie.title}
+              </Typography>
+
+              <Typography sx={{
+                  fontFamily: 'Verdana, sans-serif',
+                  color: '#2c2d21',
+                  fontWeight: 'bold',
+                }}>Movie Director(s): {movie.directors}
+              </Typography>
+
+              <Typography sx={{
+                  fontFamily: 'Verdana, sans-serif',
+                  color: '#2c2d21',
+                  fontWeight: 'bold',
+                }}>Average Rating: {movie.averageRating}
+              </Typography>
+              
+              <Typography sx={{
+                  fontFamily: 'Verdana, sans-serif',
+                  color: '#2c2d21',
+                  fontWeight: 'bold',
+                }}>Reviews:
+              </Typography>
+              <pre style={{ whiteSpace: 'pre-wrap' }}>{movie.reviews}</pre>
+            </Box>
+          ))
+        )}
+        </Grid>
+      </Grid>
+    </Box>
     </div>
   );
 }

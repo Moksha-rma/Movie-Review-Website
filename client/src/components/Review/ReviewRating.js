@@ -25,7 +25,7 @@ const ReviewRating = ({selectedRating, setSelectedRating, ratingError,setRatingE
     
     {/* JSX block */}
       <FormControl>
-      <FormLabel id="review-rating-label">Rating</FormLabel>
+      <FormLabel id="review-rating-label" sx={{ color: 'black' }}>Rating</FormLabel>
       <RadioGroup
         row
         id="review-rating"

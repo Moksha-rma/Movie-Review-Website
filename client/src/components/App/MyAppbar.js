@@ -13,7 +13,7 @@ const MyAppbar = () => {
         <AppBar position="static" sx={{ backgroundColor: '#b45370'}}>
             <Toolbar>
                 <Typography variant="h6" component="div" sx={{ flexGrow: 0, fontWeight: 'bold',}} >
-                °❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･ Floral Flix 🌸
+                °❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･ Floral Films 🌸
                 </Typography>
                 
                 <Box sx={{ flexGrow: 1 }} />

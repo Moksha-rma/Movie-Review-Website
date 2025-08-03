@@ -25,18 +25,20 @@ const MovieSelection = ({movies, selectedMovie, setSelectedMovie, movieError, se
     
     {/* JSX block */}
       <FormControl fullWidth>
-        <InputLabel id="movie-select-label">Select A Movie</InputLabel>
+        <InputLabel id="movie-select-label" sx={{color: 'black'}}>Select A Movie</InputLabel>
         <Select
           labelId = "movie-select-label"
           id="movie-select"
           value={selectedMovie}
           label="Select A Movie"
           onChange={handleChange}
+          
         >
           {movies.map((movie) => (
             <MenuItem
               key={movie.id}
               value={movie}
+              
             >
               {movie.name}
             </MenuItem>

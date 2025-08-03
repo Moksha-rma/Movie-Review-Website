@@ -1,6 +1,6 @@
 import * as React from 'react';
 import MyAppbar from '../App/MyAppbar';
-import mainbg from '../../assets/mainbg.jpg';
+import mainbg from '../../assets/mainbg2.png';
 import Box from '@mui/material/Box'; 
 import Typography from '@mui/material/Typography'; 
 import lotusImage from '../../assets/lotus.png';
@@ -54,7 +54,7 @@ const Landing = () => {
               textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
             }}
           >
-            ˖᯽ ݁˖Floral Flix˖᯽ ݁˖
+            ˖᯽ ݁˖Floral Films˖᯽ ݁˖
           </Typography>
         </Box>
       </Box>

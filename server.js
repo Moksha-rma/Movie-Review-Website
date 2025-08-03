@@ -181,4 +181,44 @@ app.post('/api/search', (req, res) => {
   connection.end();
 });
 
+// Get api for user - mypage
+app.get('/api/users', (req, res) => {
+  const connection = mysql.createConnection(config);
+
+  const sql = `
+    SELECT 
+      userID, 
+      firstName, 
+      lastName, 
+      email, 
+      phone, 
+      dateOfBirth 
+    FROM User;
+  `;
+
+  console.log('Executing SQL:', sql);
+
+  connection.query(sql, (error, results) => {
+    if (error) {
+      console.error('Database error:', error.message);
+      return res.status(500).json({ error: 'Failed to fetch users' });
+    }
+
+    console.log('Query results:', results);
+
+    const users = results.map(user => ({
+      userID: user.userID,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      email: user.email,
+      phone: user.phone,
+      dateOfBirth: user.dateOfBirth,
+    }));
+
+    res.json(users);
+  });
+
+  connection.end();
+});
+
 app.listen(port, () => console.log(`Listening on port ${port}`)); //for the dev version

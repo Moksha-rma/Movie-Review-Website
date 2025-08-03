@@ -202,7 +202,13 @@ const Search = () => {
                   fontWeight: 'bold',
                 }}>Reviews:
               </Typography>
-              <pre style={{ whiteSpace: 'pre-wrap' }}>{movie.reviews}</pre>
+
+              {movie.reviews &&
+                movie.reviews.split('\n').map((review, index) => (
+                    <Typography key={index}>
+                      {review === 'No reviews' ? review : `"${review}"`}
+                    </Typography>
+              ))}
             </Box>
           ))
         )}

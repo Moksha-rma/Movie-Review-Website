@@ -56,6 +56,18 @@ const Landing = () => {
           >
             ˖᯽ ݁˖Floral Films˖᯽ ݁˖
           </Typography>
+          <Box sx={{
+            mt: 3,
+          }}>
+          <Typography sx={{
+              fontFamily: 'Verdana, sans-serif',
+              color: '#42442c',
+              fontWeight: 'bold',
+              textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
+            }}>
+            Welcome to Floral Films! Search and review some movies in this botanical garden ❀˖ °
+          </Typography>
+          </Box>
         </Box>
       </Box>
       {/* start of lotus row*/}

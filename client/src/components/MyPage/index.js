@@ -48,11 +48,9 @@ const MyPage = () => {
   };
 
   const [movies, setMovies] = React.useState([]);
-  const [actors, setActors] = React.useState([]);
   const [directors, setDirectors] = React.useState([]);
 
   const [selectedMovie, setSelectedMovie] = React.useState('');
-  const [selectedActor, setSelectedActor] = React.useState('');
   const [selectedDirector, setSelectedDirector] = React.useState('');
   const [userID, setUserID] = React.useState(1);
   const [submittedFavorites, setSubmittedFavorites] = React.useState(false);
@@ -76,22 +74,7 @@ const MyPage = () => {
       } finally {}
     };
 
-  React.useEffect(() => {loadActors();}, []);
-  
-    const loadActors = async () => {
-      try {
-        const response = await fetch('/api/actors');
-  
-        if (!response.ok) {
-          throw new Error(`Server error: ${response.status}`);
-        }
-  
-        const data = await response.json();
-        setActors(data);
-      } catch (error) {
-        console.error('Failed to load Actors:', error);
-      } finally {}
-    };
+
 
   React.useEffect(() => {loadDirectors();}, []);
 
@@ -118,7 +101,6 @@ const MyPage = () => {
           body: JSON.stringify({
             userID: userID,
             movieID: selectedMovie,
-            actorID: selectedActor,
             directorID: selectedDirector,
           }),
         });
@@ -145,7 +127,6 @@ const MyPage = () => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             movieID: selectedMovie,
-            actorID: selectedActor,
             directorID: selectedDirector,
           }),
         });
@@ -207,7 +188,7 @@ const MyPage = () => {
               <Grid item>
               <Typography variant="h5" sx={{
               fontFamily: 'Verdana, sans-serif',
-              color: '#42442c',
+              color: '#b45370',
               fontWeight: 'bold',
               textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
             }}>
@@ -231,7 +212,7 @@ const MyPage = () => {
 
               <Typography sx={{
               fontFamily: 'Verdana, sans-serif',
-              color: '#42442c',
+              color: '#443420',
               fontWeight: 'bold',
               textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
             }}>
@@ -240,7 +221,7 @@ const MyPage = () => {
 
               <Typography sx={{
               fontFamily: 'Verdana, sans-serif',
-              color: '#42442c',
+              color: '#443420',
               fontWeight: 'bold',
               textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
             }}>
@@ -249,7 +230,7 @@ const MyPage = () => {
 
               <Typography sx={{
               fontFamily: 'Verdana, sans-serif',
-              color: '#42442c',
+              color: '#443420',
               fontWeight: 'bold',
               textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
             }}>
@@ -270,7 +251,7 @@ const MyPage = () => {
 
               <Typography sx={{
               fontFamily: 'Verdana, sans-serif',
-              color: '#42442c',
+              color: '#443420',
               fontWeight: 'bold',
               textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
             }}>
@@ -279,16 +260,7 @@ const MyPage = () => {
 
               <Typography sx={{
               fontFamily: 'Verdana, sans-serif',
-              color: '#42442c',
-              fontWeight: 'bold',
-              textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
-            }}>
-                Favourite Actor: {userFavourites?.actor || 'Not selected'}
-              </Typography>
-
-              <Typography sx={{
-              fontFamily: 'Verdana, sans-serif',
-              color: '#42442c',
+              color: '#443420',
               fontWeight: 'bold',
               textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)',
             }}>
@@ -299,8 +271,8 @@ const MyPage = () => {
             </Grid>
 
               <Grid item>
-                <FormControl fullWidth sx={{ mt: 2 }}>
-                  <InputLabel>Favourite Movie</InputLabel>
+                <FormControl fullWidth sx={{ mt: 2, backgroundColor: 'rgba(255, 255, 255, 0.7)', borderRadius: '8px' }}>
+                  <InputLabel sx={{color: 'black'}}>Favourite Movie</InputLabel>
                   <Select label= "Favourite Movie" value={selectedMovie} onChange={(e) => setSelectedMovie(e.target.value)}>
                     {movies.map((m) => (
                       <MenuItem key={m.id} value={m.id}>{m.name}</MenuItem>
@@ -308,19 +280,8 @@ const MyPage = () => {
                   </Select>
                 </FormControl>
 
-                <FormControl fullWidth sx={{ mt: 2 }}>
-                  <InputLabel>Favourite Actor</InputLabel>
-                  <Select label= "Favourite Actor" value={selectedActor} onChange={(e) => setSelectedActor(e.target.value)}>
-                    {actors.map((a) => (
-                      <MenuItem key={a.actorID} value={a.actorID}>
-                        {a.firstName} {a.lastName}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-
-                <FormControl fullWidth sx={{ mt: 2 }}>
-                  <InputLabel>Favourite Director</InputLabel>
+                <FormControl fullWidth sx={{ mt: 2 , backgroundColor: 'rgba(255, 255, 255, 0.7)', borderRadius: '8px'}}>
+                  <InputLabel sx={{color: 'black'}}>Favourite Director</InputLabel>
                   <Select label= "Favourite Director" value={selectedDirector} onChange={(e) => setSelectedDirector(e.target.value)}>
                     {directors.map((d) => (
                       <MenuItem key={d.directorID} value={d.directorID}>
@@ -334,7 +295,8 @@ const MyPage = () => {
               <Box sx={{ display: 'flex', gap: 2, mt: 3 }}>
                 <Button
                   variant="contained"
-                  sx={{ mt: 3 }}
+                  sx={{ mt: 3, backgroundColor: '#b45370', color: '#fff', '&:hover': {backgroundColor: '#ac4665ff',}
+                }}
                   onClick={handleChange}
                 >
                   Save
@@ -342,7 +304,7 @@ const MyPage = () => {
 
                 <Button
                   variant="contained"
-                  sx={{ mt: 3 }}
+                  sx={{ mt: 3, backgroundColor: '#b45370', color: '#fff', '&:hover': {backgroundColor: '#ac4665ff',}}}
                   onClick={handleUpdate}
                 >
                   Update

@@ -221,39 +221,6 @@ app.get('/api/users', (req, res) => {
   connection.end();
 });
 
-//Getting actors for mypage favourites
-app.get('/api/actors', (req, res) => {
-  const connection = mysql.createConnection(config);
-
-  const sql = `
-    SELECT 
-      id, 
-      first_name, 
-      last_name 
-    FROM actors;
-  `;
-
-  console.log('Executing SQL:', sql);
-
-  connection.query(sql, (error, results) => {
-    if (error) {
-      console.error('Database error:', error.message);
-      return res.status(500).json({ error: 'Failed to fetch actors' });
-    }
-
-    console.log('Query results:', results);
-
-    const actors = results.map(actor => ({
-      actorID: actor.id,
-      firstName: actor.first_name,
-      lastName: actor.last_name,
-    }));
-
-    res.json(actors);
-  });
-
-  connection.end();
-});
 
 //Getting directors for mypage favourite
 app.get('/api/directors', (req, res) => {
@@ -293,14 +260,14 @@ app.get('/api/directors', (req, res) => {
 
 app.post('/api/user_favourites', (req, res) => {
   const connection = mysql.createConnection(config);
-  const { userID, movieID, actorID, directorID } = req.body;
+  const { userID, movieID, directorID } = req.body;
 
   const sql = `
-    INSERT INTO User_favourites (user_id, fav_movie_id, fav_actor_id, fav_director_id)
-    VALUES (?, ?, ?, ?)
+    INSERT INTO User_favourites (user_id, fav_movie_id, fav_director_id)
+    VALUES (?, ?, ?)
   `;
 
-  connection.query(sql, [userID, movieID, actorID, directorID], (error, results) => {
+  connection.query(sql, [userID, movieID, directorID], (error, results) => {
     if (error) {
       console.error('Database error:', error.message);
 
@@ -320,15 +287,15 @@ app.post('/api/user_favourites', (req, res) => {
 app.put('/api/user_favourites/:userID', (req, res) => {
   const connection = mysql.createConnection(config);
   const userID = req.params.userID;
-  const { movieID, actorID, directorID } = req.body;
+  const { movieID, directorID } = req.body;
 
   const sql = `
     UPDATE User_favourites
-    SET fav_movie_id = ?, fav_actor_id = ?, fav_director_id = ?
+    SET fav_movie_id = ?, fav_director_id = ?
     WHERE user_id = ?
   `;
 
-  connection.query(sql, [movieID, actorID, directorID, userID], (error, results) => {
+  connection.query(sql, [movieID, directorID, userID], (error, results) => {
     if (error) {
       console.error('Database error:', error.message);
       return res.status(500).json({ error: 'Failed to update favourites' });
@@ -351,11 +318,9 @@ app.get('/api/user-favourites/:userID', (req, res) => {
     SELECT 
       user_id,
       m.name AS movieTitle,
-      CONCAT(a.first_name, ' ', a.last_name) AS actor,
       CONCAT(d.first_name, ' ', d.last_name) AS director
     FROM User_favourites uf
     LEFT JOIN movies m ON uf.fav_movie_id = m.id
-    LEFT JOIN actors a ON uf.fav_actor_id = a.id
     LEFT JOIN directors d ON uf.fav_director_id = d.id
     WHERE uf.user_id = ?
   `;
@@ -375,7 +340,6 @@ app.get('/api/user-favourites/:userID', (req, res) => {
     const favourite = {
       userID: results[0].user_id,
       movieTitle: results[0].movieTitle,
-      actor: results[0].actor,
       director: results[0].director};
 
     

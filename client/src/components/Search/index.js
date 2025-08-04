@@ -40,7 +40,7 @@ const Search = () => {
   return (
     <div>
       
-      {/* TODO: search page: do we need to put red if a field is empty at search, no right? */}
+      
           <Box
             sx={{
                   minHeight: '100vh',
@@ -90,7 +90,7 @@ const Search = () => {
     
     <Grid container spacing={2} direction="row" justifyContent="center" alignItems="center" textAlign="center"
      sx={{maxWidth:'75%',margin: '2rem auto 0', p: 4, boxShadow: 3, backgroundColor: 'rgba(255, 255, 255, 0.4)',}}>
-
+      {/* search category boxes */}
       <Grid item>
         <TextField
           id="search-title"
@@ -143,7 +143,8 @@ const Search = () => {
       </Grid>
 
     </Grid>
-
+      
+      {/* jsx design for search results*/}
     <Grid container spacing={2} direction="column"
      sx={{maxWidth:'75%',margin: '2rem auto 0', p: 4, boxShadow: 3, backgroundColor: 'rgba(255, 255, 255, 0.4)',}}>
       <Typography variant="h5" gutterBottom sx={{

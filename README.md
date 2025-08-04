@@ -138,7 +138,11 @@ git push origin d3
 
 12.	In your GitHub repo, create new pull request and merge `d3` branch with the `main` branch. Do not delete `d3` branch.
 
-
+### Use of AI:
+I used AI for the following aspects of d3:
+1. debugging sql queries in the api
+2. altering my user_favourites table to make user_id unique
+3. tweaking certain MUI attributes for the desired look
 
 
 

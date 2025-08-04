@@ -112,7 +112,7 @@ app.post('/api/reviews', (req, res) => {
   });
 });
 
-// POST /api/search - searching 
+// POST /api/search - searching for movie entries by actor, director or title
 app.post('/api/search', (req, res) => {
   const { title, actor, director } = req.body;
   const connection = mysql.createConnection(config);
@@ -181,7 +181,7 @@ app.post('/api/search', (req, res) => {
   connection.end();
 });
 
-// Get api for user - mypage
+// Get api for user info - mypage
 app.get('/api/users', (req, res) => {
   const connection = mysql.createConnection(config);
 
@@ -222,7 +222,7 @@ app.get('/api/users', (req, res) => {
 });
 
 
-//Getting directors for mypage favourite
+//Getting directors for mypage favourite section
 app.get('/api/directors', (req, res) => {
   const connection = mysql.createConnection(config);
 
@@ -309,7 +309,7 @@ app.put('/api/user_favourites/:userID', (req, res) => {
   connection.end();
 });
 
-//api get for user table 
+//api get for user_favourites table to display on mypage
 app.get('/api/user-favourites/:userID', (req, res) => {
   const userID = req.params.userID;
   const connection = mysql.createConnection(config);

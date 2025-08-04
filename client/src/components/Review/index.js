@@ -176,7 +176,7 @@ const Review = () => {
               </Typography>
             </Box>
           </Box>
-    {/* JSX block */}
+    
     <Grid container spacing={1} direction= "column" alignItems = "center" >
 
       <Grid container spacing={2} direction="column" sx={{maxWidth:'50%',margin: '2rem auto 0', p: 4, boxShadow: 3, backgroundColor: 'rgba(255, 255, 255, 0.4)'}}>

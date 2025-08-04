@@ -14,6 +14,7 @@ const MyPage = () => {
   const [userData, setUserData] = React.useState(null);
   const [userFavourites, setUserFavourites] = React.useState(null);
 
+  //loading in user data 
     React.useEffect(() => {
       loadUsers();
     }, []);
@@ -30,6 +31,7 @@ const MyPage = () => {
     }
   };
 
+  //loading in user favourites table
   React.useEffect(() => {
     loadUserFavourites();
   }, []);
@@ -53,10 +55,11 @@ const MyPage = () => {
   const [selectedMovie, setSelectedMovie] = React.useState('');
   const [selectedDirector, setSelectedDirector] = React.useState('');
   const [userID, setUserID] = React.useState(1);
-  const [submittedFavorites, setSubmittedFavorites] = React.useState(false);
-  const [updatedFavorites, setUpdatedFavorites] = React.useState(false);
+  const [submittedFavourites, setSubmittedFavourites] = React.useState(false);
+  const [updatedFavourites, setUpdatedFavourites] = React.useState(false);
   const [errorMessage, setErrorMessage] = React.useState('');
 
+  // using the movies api from search
   React.useEffect(() => {loadMovies();}, []);
   
     const loadMovies = async () => {
@@ -75,7 +78,7 @@ const MyPage = () => {
     };
 
 
-
+    //loading in directors like how I loaded in movies
   React.useEffect(() => {loadDirectors();}, []);
 
     const loadDirectors = async () => {
@@ -93,6 +96,7 @@ const MyPage = () => {
       } finally {}
     };
 
+    //sending the user inputted favourites to the favourites table
     const handleChange = async () => {
       try {
         const response = await fetch('/api/user_favourites', {
@@ -107,13 +111,13 @@ const MyPage = () => {
 
         const result = await response.json();
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to save favorites');
+          throw new Error(result.error || 'Failed to save favourites');
         }
 
         setErrorMessage('');
-        setSubmittedFavorites(true);
+        setSubmittedFavourites(true);
       } catch (error) {
-        console.error('Error saving favorites:', error.message);
+        console.error('Error saving favourites:', error.message);
         if (error.message === 'You have already selected your favourites.') {
           setErrorMessage('You have a pre-existing favourites entry, update to change.');
         }
@@ -138,7 +142,7 @@ const MyPage = () => {
         }
 
         loadUserFavourites();
-        setUpdatedFavorites(true);
+        setUpdatedFavourites(true);
         setErrorMessage('');
         
       } catch (error) {
@@ -151,7 +155,7 @@ const MyPage = () => {
   return (
     <div>
       
-      {/* TODO: my page */}
+      {/* background settings */}
       <Box
             sx={{
                   minHeight: '100vh',
@@ -270,6 +274,7 @@ const MyPage = () => {
               </Box>
             </Grid>
 
+          {/* drop down menu for favourite directors and movies */}
               <Grid item>
                 <FormControl fullWidth sx={{ mt: 2, backgroundColor: 'rgba(255, 255, 255, 0.7)', borderRadius: '8px' }}>
                   <InputLabel sx={{color: 'black'}}>Favourite Movie</InputLabel>
@@ -311,7 +316,8 @@ const MyPage = () => {
                 </Button>
               </Box>
 
-              {submittedFavorites && (
+              {/* error and confirmation messages */}
+              {submittedFavourites && (
                       <Grid item sx={{width:'fit-content', p: 2, boxShadow: 3, mt: 1, ml: '25%', backgroundColor: 'rgba(214, 133, 174, 0.5)'}}>
                         <Typography id="confirmation-message" sx={{ mt: 2 }}>
                           Your favourites have been saved!<br />
@@ -327,7 +333,7 @@ const MyPage = () => {
                       </Grid>
               )}
           
-              {updatedFavorites && (
+              {updatedFavourites && (
                       <Grid item sx={{ width: 'fit-content', p: 2, boxShadow: 3, mt: 1, ml: '25%', backgroundColor: 'rgba(214, 133, 174, 0.5)' }}>
                         <Typography id="error-message" sx={{ mt: 2 }}>
                           Your favourites have been updated!

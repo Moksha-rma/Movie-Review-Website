@@ -11,7 +11,7 @@ const Landing = () => {
   return (
     <div>
       
-      {/* TODO: landing page */}
+      {/* the default background I used for all my pages */}
       
       <Box
         sx={{
@@ -26,6 +26,7 @@ const Landing = () => {
         }}
       >
         <MyAppbar />
+
       <Box
         sx={{
           width: '100%',
@@ -34,7 +35,8 @@ const Landing = () => {
           mt: 4, // top margin to push it a bit down from the top
         }}
       >
-        <Box
+        
+        <Box 
           sx={{
             display: 'inline-block',
             mx: 'auto',
@@ -44,6 +46,7 @@ const Landing = () => {
             backgroundColor: 'rgba(0, 0, 0, 0)',
           }}
         >
+          {/* the title and description on my landing page */}
           <Typography
             variant="h2"
             align="center"
@@ -70,7 +73,8 @@ const Landing = () => {
           </Box>
         </Box>
       </Box>
-      {/* start of lotus row*/}
+
+      {/* start of lotus rows used to navigate to the other pages*/}
           <Box
           display="flex"
           justifyContent="center"
